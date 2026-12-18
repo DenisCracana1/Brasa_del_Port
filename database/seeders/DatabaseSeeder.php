@@ -7,14 +7,17 @@ use Illuminate\Database\Seeder;
 class DatabaseSeeder extends Seeder
 {
     /**
-     * php artisan db:seed            → omple la BD
-     * php artisan migrate:fresh --seed → esborra-ho tot, torna a crear les taules i omple
+     * php artisan migrate:fresh --seed
+     * L'ordre importa: les reserves necessiten usuaris, taules i torns.
      */
     public function run(): void
     {
         $this->call([
             UserSeeder::class,
             MenuSeeder::class,
+            DiningTableSeeder::class,
+            ShiftSeeder::class,
+            ReservationSeeder::class,
         ]);
     }
 }

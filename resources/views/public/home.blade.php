@@ -10,7 +10,7 @@
 
         <div class="mt-8 flex justify-center gap-3">
             <a href="{{ route('menu') }}" class="rounded-md bg-amber-700 px-5 py-2.5 text-white hover:bg-amber-800">Veure la carta</a>
-            <a href="{{ route('reservations') }}" class="rounded-md border border-amber-700 px-5 py-2.5 text-amber-800 hover:bg-amber-50">Reservar taula</a>
+            <a href="{{ route('reservations.create') }}" class="rounded-md border border-amber-700 px-5 py-2.5 text-amber-800 hover:bg-amber-50">Reservar taula</a>
         </div>
     </section>
 
@@ -28,7 +28,7 @@
                     <li>{{ $line }}</li>
                 @endforeach
             </ul>
-            <p class="mt-2 text-sm text-stone-500">Tancat: {{ config('restaurant.closed_day_label') }}</p>
+            <p class="mt-2 text-sm text-stone-500">Tancat: {{ config('restaurant.day_names')[config('restaurant.closed_day')] }}</p>
         </div>
 
         <div class="rounded-lg bg-white p-6 shadow-sm">

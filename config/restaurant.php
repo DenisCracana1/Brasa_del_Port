@@ -6,7 +6,6 @@
 |--------------------------------------------------------------------------
 | Totes les dades són FICTÍCIES. A les vistes s'hi accedeix amb
 | config('restaurant.name'), config('restaurant.address'), etc.
-| Canvia-les per les del teu restaurant.
 */
 
 return [
@@ -30,9 +29,13 @@ return [
         'Dissabte i diumenge: 13:00 – 16:30 i 20:00 – 00:30',
     ],
 
-    // Dia de tancament setmanal: 0 = diumenge, 1 = dilluns ... 6 = dissabte.
-    // Es farà servir per validar les reserves.
-    'closed_day' => 1,
-    'closed_day_label' => 'Dilluns',
+    /*
+    | Dia de tancament setmanal
+    | 0 = diumenge, 1 = dilluns, 2 = dimarts ... 6 = dissabte (com Carbon::dayOfWeek)
+    | Es pot canviar al .env amb RESTAURANT_CLOSED_DAY=1
+    */
+    'closed_day' => (int) env('RESTAURANT_CLOSED_DAY', 1),
+
+    'day_names' => ['Diumenge', 'Dilluns', 'Dimarts', 'Dimecres', 'Dijous', 'Divendres', 'Dissabte'],
 
 ];

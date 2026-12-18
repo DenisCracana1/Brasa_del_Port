@@ -35,12 +35,4 @@ class PublicController extends Controller
 
         return view('public.menu', compact('categories'));
     }
-
-    /**
-     * Reserves: de moment només informativa (la reserva en línia encara no està disponible).
-     */
-    public function reservations()
-    {
-        return view('public.reservations');
-    }
 }

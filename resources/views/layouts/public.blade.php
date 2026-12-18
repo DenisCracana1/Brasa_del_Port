@@ -19,13 +19,14 @@
             <div class="flex flex-wrap items-center gap-5 text-sm">
                 <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'font-semibold text-amber-800' : 'hover:text-amber-800' }}">Inici</a>
                 <a href="{{ route('menu') }}" class="{{ request()->routeIs('menu') ? 'font-semibold text-amber-800' : 'hover:text-amber-800' }}">Carta</a>
-                <a href="{{ route('reservations') }}" class="{{ request()->routeIs('reservations') ? 'font-semibold text-amber-800' : 'hover:text-amber-800' }}">Reserves</a>
+                <a href="{{ route('reservations.create') }}" class="{{ request()->routeIs('reservations.create') ? 'font-semibold text-amber-800' : 'hover:text-amber-800' }}">Reserves</a>
 
                 @auth
                     {{-- Usuari autenticat: enllaç segons el rol --}}
                     @if (auth()->user()->isAdmin())
                         <a href="{{ route('admin.dashboard') }}" class="hover:text-amber-800">Administració</a>
                     @else
+                        <a href="{{ route('reservations.mine') }}" class="{{ request()->routeIs('reservations.mine') ? 'font-semibold text-amber-800' : 'hover:text-amber-800' }}">Les meves reserves</a>
                         <a href="{{ route('profile.edit') }}" class="hover:text-amber-800">El meu perfil</a>
                     @endif
 

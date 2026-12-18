@@ -20,6 +20,15 @@
         <x-nav-link :href="route('admin.dashboard')" :active="request()->routeIs('admin.dashboard')">
             Panell
         </x-nav-link>
+        <x-nav-link :href="route('admin.reservations.index')" :active="request()->routeIs('admin.reservations.*')">
+            Reserves
+        </x-nav-link>
+        <x-nav-link :href="route('admin.tables.index')" :active="request()->routeIs('admin.tables.*')">
+            Taules
+        </x-nav-link>
+        <x-nav-link :href="route('admin.shifts.index')" :active="request()->routeIs('admin.shifts.*')">
+            Torns
+        </x-nav-link>
         <x-nav-link :href="route('admin.categories.index')" :active="request()->routeIs('admin.categories.*')">
             Categories
         </x-nav-link>
@@ -30,6 +39,9 @@
             Clients
         </x-nav-link>
     @else
+        <x-nav-link :href="route('reservations.mine')" :active="request()->routeIs('reservations.mine')">
+            Les meves reserves
+        </x-nav-link>
         <x-nav-link :href="route('profile.edit')" :active="request()->routeIs('profile.edit')">
             El meu perfil
         </x-nav-link>
@@ -94,6 +106,15 @@
         <x-responsive-nav-link :href="route('admin.dashboard')" :active="request()->routeIs('admin.dashboard')">
             Panell
         </x-responsive-nav-link>
+        <x-responsive-nav-link :href="route('admin.reservations.index')" :active="request()->routeIs('admin.reservations.*')">
+            Reserves
+        </x-responsive-nav-link>
+        <x-responsive-nav-link :href="route('admin.tables.index')" :active="request()->routeIs('admin.tables.*')">
+            Taules
+        </x-responsive-nav-link>
+        <x-responsive-nav-link :href="route('admin.shifts.index')" :active="request()->routeIs('admin.shifts.*')">
+            Torns
+        </x-responsive-nav-link>
         <x-responsive-nav-link :href="route('admin.categories.index')" :active="request()->routeIs('admin.categories.*')">
             Categories
         </x-responsive-nav-link>
@@ -102,6 +123,10 @@
         </x-responsive-nav-link>
         <x-responsive-nav-link :href="route('admin.clients.index')" :active="request()->routeIs('admin.clients.*')">
             Clients
+        </x-responsive-nav-link>
+    @else
+        <x-responsive-nav-link :href="route('reservations.mine')" :active="request()->routeIs('reservations.mine')">
+            Les meves reserves
         </x-responsive-nav-link>
     @endif
 </div>
